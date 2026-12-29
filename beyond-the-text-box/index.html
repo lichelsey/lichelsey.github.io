@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual reality as a thinking tool | Unity, C#, Meta Quest 2 | Chelsey Li</title>
+<meta name="description" content="Virtual Reality as a Thinking Tool: a technology arts and human experience design project by Chelsey Li, built with Unity, C# and OpenXR for Meta Quest 2. It led to Story Rooms, an open-source kit for building walk-through stories.">
+<link rel="canonical" href="https://lichelsey.github.io/beyond-the-text-box/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lichelsey.github.io/beyond-the-text-box/">
+<meta property="og:title" content="Virtual reality as a thinking tool | Chelsey Li">
+<meta property="og:description" content="Technology that lets people see information, handle it and decide with confidence.">
+<meta property="og:image" content="https://lichelsey.github.io/beyond-the-text-box/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Virtual reality as a thinking tool",
+  "url": "https://lichelsey.github.io/beyond-the-text-box/",
+  "image": "https://lichelsey.github.io/beyond-the-text-box/media/share.jpg",
+  "description": "Virtual Reality as a Thinking Tool: a technology arts and human experience design project by Chelsey Li, built with Unity, C# and OpenXR for Meta Quest 2. It led to Story Rooms, an open-source kit for building walk-through stories.",
+  "keywords": "Unity, C#, XR Interaction Toolkit, OpenXR, Meta Quest 2, tech art, technology art, human experience design, interaction design, user experience design, human-AI interaction, human-computer interaction, virtual reality",
+  "creator": {
+    "@type": "Person",
+    "name": "Chelsey Li",
+    "url": "https://lichelsey.github.io/",
+    "sameAs": [
+      "https://github.com/lichelsey"
+    ]
+  },
+  "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "name": "Story Rooms",
+    "codeRepository": "https://github.com/lichelsey/story-rooms"
+  }
+}
+</script>
+<link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+/* Project page template: change --accent, the painting and the text. */
+:root { --ink: #111318; --mute: #6B7280; --line: #E5E7EB; --accent: #A8461F;
+   }
+* { box-sizing: border-box; margin: 0; }
+body { background: #FFF; color: var(--ink); font: 16px/1.55 var(--sans); }
+a { color: inherit; }
+main { max-width: 1240px; min-height: 100vh; margin: 0 auto; padding: 28px 48px; display: flex; flex-direction: column; }
+h1 { font: 400 clamp(32px, 2.8vw, 44px)/1.15 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+h2 { font: 600 14px/1.4 var(--sans); margin-bottom: 2px; }
+.back, .stack, dl, .when { font: 13px/1.6 var(--sans); }
+.back { color: var(--mute); text-decoration: none; align-self: flex-start; }
+.back:hover { color: var(--ink); }
+.piece { width: min(56vh, 34vw); }
+.stack { color: var(--accent); margin-top: 28px; text-wrap: balance; }
+.link { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.hang { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 80px; align-items: center; }
+.painting { display: block; width: 72%; height: auto; filter: drop-shadow(0 14px 14px rgba(17,19,24,.26)); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 18px; margin-top: 10px; }
+dt, .when { color: var(--mute); }
+dd { margin: 0; }
+.pitch { font-size: 18px; margin-top: 22px; }
+.closing { font: italic 400 11.5px/1.5 var(--serif); color: var(--mute); opacity: .6; }
+.closing span { margin-left: 10px; }
+.steps { list-style: none; padding: 24px 0 0; margin-top: 28px; display: grid; gap: 20px; border-top: 1px solid var(--line); }
+.steps li { display: grid; grid-template-columns: 64px 1fr; column-gap: 24px; }
+.steps div p { font-size: 14px; line-height: 1.5; }
+.steps .out { margin-top: 4px; }
+strong { font-weight: 600; }
+
+@media (min-width: 901px) and (max-height: 830px) {
+  main { padding: 16px 40px 14px; }
+  h1 { font-size: 30px; }
+  .piece { width: min(54vh, 32vw); }
+  .painting { width: 70%; }
+  .stack { margin-top: 18px; }
+  .stack, dl, .when { font-size: 12px; }
+  .hang { gap: 64px; }
+  dl { margin-top: 6px; gap: 1px 16px; }
+  .pitch { font-size: 16px; margin-top: 16px; }
+  .steps { margin-top: 20px; padding-top: 18px; gap: 14px; }
+  .steps div p { font-size: 13px; line-height: 1.4; }
+}
+@media (max-width: 900px) {
+  main { padding: 24px 20px 32px; }
+  .hang { grid-template-columns: 1fr; gap: 32px; padding-top: 24px; align-content: start; }
+  .piece { width: auto; }
+  .painting { width: min(75%, 300px); margin: 0 auto; }
+  .steps li { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">&larr; chelsey li</a>
+  <section class="hang">
+    <div class="piece">
+      <img class="painting" src="media/painting.webp" width="1100" height="1352" alt="Impressionist-style painting of a Christmas tree covered in tinsel, in a carved gold frame">
+      <p class="stack">Unity | C# | OpenXR | XR Interaction Toolkit | Meta Quest 2</p>
+      <dl>
+        <dt>role</dt><dd>Concept, experience design, technology arts</dd>
+        <dt>field</dt><dd>Tech art, human experience design, HCI</dd>
+        <dt>built</dt><dd>Three VR rooms, physics puzzles, Quest 2 app</dd>
+        <dt>year</dt><dd>2024</dd>
+      </dl>
+    </div>
+    <div>
+      <h1>Virtual reality as a thinking tool</h1>
+      <p class="pitch">Complex information is hard to digest when it stays on a page. I design technology that lets people handle information and experience it. Virtual reality is where I first put that idea to work.</p>
+      <ol class="steps">
+        <li><p class="when">2024</p><div><h2>Prototype the experience</h2><p>I turned a diary and an email into objects that people move, reach and take apart to understand. The experience uses technology to support memory.</p></div></li>
+        <li><p class="when">2026</p><div><h2>Turn it into a product</h2><p>I rebuilt the idea as an open-source kit. Teachers, writers and teams can fill in one form and get rooms to walk through.</p></div></li>
+        <li><p class="when">Shipped</p><div>
+          <p><a class="link" href="https://github.com/lichelsey/story-rooms"><strong>Story Rooms</strong></a>, a C# kit for building walk-through stories</p>
+          <!-- DEMO: when the YouTube video is up, use: <p><a class="link" href="YOUTUBE_URL"><strong>Original product demo</strong></a> on YouTube</p> -->
+          <p class="out"><strong>Original product demo</strong>, coming soon on YouTube</p></div></li>
+      </ol>
+    </div>
+  </section>
+  <p class="closing">I can&rsquo;t picture my house at all. <span>Normal People, episode 9</span></p>
+</main>
+</body>
+</html>

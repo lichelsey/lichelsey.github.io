@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chelsey Li</title>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FFF;color:#111318;font:14px/1.5 var(--sans)}
+a{color:inherit;text-decoration:none}
+.room{display:grid;grid-template-columns:30% 70%;min-height:100vh}
+aside{padding:56px 48px;display:flex;flex-direction:column;height:100vh;position:sticky;top:0}
+h1{font:400 clamp(34px,4.1vw,68px)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.btns+.btns{margin-top:8px}
+.btns a,.btns button{display:inline-flex;align-items:center;gap:7px;font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#111318;background:#FFF;border:1px solid #D5D7DB;border-radius:3px;padding:8px 12px;cursor:pointer;transition:background .2s,color .2s}
+.btns a:hover,.btns button:hover{background:#111318;border-color:#111318;color:#FFF}
+.btns svg{width:14px;height:14px;fill:currentColor}.btns a[href^="mailto"] svg{fill:none;stroke:currentColor;stroke-width:1.8}
+dialog{margin:auto;width:min(620px,92vw);max-height:86vh;border:0;padding:48px;background:#FFF;color:#111318;box-shadow:0 30px 80px rgba(17,19,24,.22)}
+dialog::backdrop{background:rgba(255,255,255,.82)}
+dialog h2{font:400 30px/1.2 var(--serif);margin-bottom:18px}dialog p{margin-bottom:12px;font-size:15px}
+dialog dl{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;margin-top:22px;padding-top:22px;border-top:1px solid #E5E7EB}dialog dt{color:#6B7280}
+dialog details{border-top:1px solid #E5E7EB;padding:14px 0}dialog summary{cursor:pointer;font:400 18px var(--serif)}dialog summary small{display:block;font:11px var(--sans);color:#6B7280}dialog details p{margin:10px 0 0}
+.thanks{margin-top:22px;font-family:var(--serif)}.close{position:absolute;top:16px;right:18px;border:0;background:none;font:12px var(--sans);cursor:pointer;color:#6B7280}
+.wall{align-self:center;justify-self:center;width:100%;padding:32px 5% 56px 2%;display:grid;gap:40px}
+.paint{display:block;aspect-ratio:1;box-shadow:0 1px 2px rgba(17,19,24,.18),0 18px 30px rgba(17,19,24,.13);transition:translate .45s cubic-bezier(.2,.6,.2,1),box-shadow .45s}
+.paint{outline:1px solid #E6E6E6;outline-offset:-1px}.paint img{display:block;width:100%;height:100%;object-fit:cover}
+figcaption{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+figcaption b{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+figcaption a,figcaption span{font:400 16px var(--serif)}
+figcaption a:hover,aside h1 a:hover{text-decoration:underline;text-underline-offset:4px}
+.a .wall{grid-template-columns:repeat(4,1fr);gap:2.6vw}
+.b .wall{grid-template-columns:repeat(2,minmax(0,28vh));gap:28px 72px;justify-content:center}
+.c .wall{grid-template-columns:repeat(12,1fr);gap:24px;align-items:start;max-width:105vh}
+.c .w1{grid-column:1/7;grid-row:1}.c .w2{grid-column:8/12;grid-row:1}.c .w3{grid-column:2/6;grid-row:2}.c .w4{grid-column:7/12;grid-row:2;margin-top:-64px}
+.d .wall{grid-template-columns:minmax(0,70vh) 240px;gap:0 56px;justify-content:center;grid-template-rows:repeat(4,auto) 1fr;height:calc(70vh + 96px);align-self:center;padding-top:48px}
+.d .work{display:contents}.d .paint{grid-column:1;grid-row:1/6;opacity:0;pointer-events:none;height:70vh;width:100%;max-width:70vh;transition:opacity .5s}
+.d .work.on .paint{opacity:1;pointer-events:auto}.d figcaption{grid-column:2;opacity:.35;transition:opacity .3s;margin:0 0 30px}.d .work.on figcaption{opacity:1}
+.e .wall{grid-template-columns:repeat(2,minmax(0,28vh));gap:28px 72px;justify-content:center}
+.e .paint{border:1px solid #1B1B1B;padding:12%;background:#FFF}
+.switch{position:fixed;right:18px;bottom:16px;display:flex;gap:4px;background:#FFF;border:1px solid #E5E7EB;border-radius:8px;padding:4px}
+.switch button{border:0;background:none;font:12px var(--sans);padding:7px 11px;border-radius:5px;cursor:pointer}
+.switch button[aria-pressed=true]{background:#111318;color:#FFF}
+@media (max-width:900px){.room{grid-template-columns:1fr;min-height:0}aside{height:auto;position:static;padding:32px 24px 0}
+body.a .wall{display:grid;grid-template-columns:1fr;height:auto;padding:32px 24px 90px;gap:44px}body .work{display:block;grid-column:auto;grid-row:auto}body .paint{opacity:1;pointer-events:auto;height:auto;max-width:none}body figcaption{opacity:1;margin-top:16px}.switch{left:8px;right:8px;overflow-x:auto}}
+.picker{position:fixed;right:18px;bottom:14px;width:calc(70% - 36px);display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;font:12px var(--sans)}
+.picker button{border:1px solid #E5E7EB;background:#FFF;font:inherit;min-width:28px;height:28px;border-radius:14px;cursor:pointer}
+.picker .name{padding:0 12px;line-height:28px;background:#111318;color:#FFF;border-radius:14px}
+.picker .nums{width:100%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px;margin-top:4px}
+.picker button[aria-pressed=true]{background:#111318;color:#FFF}
+@media (max-width:900px){.picker{left:8px;right:8px;width:auto;background:#FFF}}
+</style><body class="a">
+<div class="room"><aside><h1>Chelsey Li</h1><nav class="btns" aria-label="Social and contact links"><a href="https://github.com/lichelsey?tab=repositories" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path>
+            </svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/lichelsey/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h4v12H3V9Zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.14V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95V21h-4V9Z"></path>
+            </svg><span>LinkedIn</span></a><a href="mailto:chelseyli.work@gmail.com"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg><span>Email</span></a></nav><nav class="btns" aria-label="Sections"><button data-v="about">About</button><button data-v="notes">Field Notes</button><button data-v="contact">Contact</button></nav></aside>
+<main class="wall"><figure class="work w1" data-i="1"><div class="paint"><img src="art/colors/03-4.webp" alt=""></div>
+<figcaption><b>AI and software</b><span>Apply Kit</span><span>Claude Button</span><span>Window Ball</span></figcaption></figure><figure class="work w2" data-i="2"><div class="paint"><img src="art/colors/01-3.webp" alt=""></div>
+<figcaption><b>Data</b><span>Prediction Market Research</span><span>Time-Series Forecasting</span></figcaption></figure><figure class="work w3" data-i="3"><div class="paint"><img src="art/colors/01-2.webp" alt=""></div>
+<figcaption><b>Publishing</b><a href="https://hinterlandresearch.substack.com" target="_blank" rel="noopener">Hinterland Research</a><a href="https://hforhumanhrm.substack.com" target="_blank" rel="noopener">Human Readable Media</a></figcaption></figure><figure class="work w4" data-i="4"><div class="paint"><img src="art/colors/pink-2.webp" alt=""></div>
+<figcaption><b>Human experience</b><a href="beyond-the-text-box/index.html">Virtual reality as a thinking tool</a><span>Manifest</span></figcaption></figure></main></div>
+<dialog id="about"><form method="dialog"><button class="close">Close</button></form><h2>Software engineer & builder based in New York.</h2><p>I build quantitative web tools, prediction-market interfaces, and tactile digital products that make complex information feel calm and legible.</p><p>Most of my work sits at the intersection of market microstructure, data visualization, and thoughtful front-end engineering. This site is structured as a personal archive—a place to keep shipped projects, working notes, and small experiments in one quiet drawer.</p><dl><dt>Location</dt><dd>New York, NY</dd><dt>Focus</dt><dd>Prediction Markets & Web Tools</dd><dt>Status</dt><dd>Building & Exploring</dd><dt>Edition</dt><dd>2026 // Vol. 01</dd></dl><p class="thanks">Special thanks to Mom and Dad. I love you.</p></dialog><dialog id="notes"><form method="dialog"><button class="close">Close</button></form><h2>Field notes</h2></dialog><dialog id="contact"><form method="dialog"><button class="close">Close</button></form><h2>Say hello.</h2><p>Always happy to talk about prediction markets, software engineering, or thoughtful web tools.</p><dl><dt>Email</dt><dd><a href="mailto:chelseyli.work@gmail.com">chelseyli.work@gmail.com</a></dd><dt>GitHub</dt><dd><a href="https://github.com/lichelsey?tab=repositories">github.com/lichelsey</a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/lichelsey/">linkedin.com/in/lichelsey</a></dd><dt>Location</dt><dd>New York, NY</dd></dl></dialog><script>
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.v).showModal());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+const v=new URLSearchParams(location.search).get('view'); if(v) document.getElementById(v)?.showModal();
+</script></body></html>
