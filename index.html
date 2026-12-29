@@ -83,17 +83,18 @@ float flakes(vec2 px,float amt,float seed,float stretch,out float tw){
  vec2 id=floor(px);float r=hash(id+seed),r2=hash(id+seed+71.3);
  vec2 q=fract(px)-.5-(vec2(r2,hash(id+seed+9.7))-.5)*.4;
  vec2 k=vec2(dot(q,wd)/stretch,dot(q,vec2(-wd.y,wd.x))*(1.+(stretch-1.)*.5));
- tw=pow(.5+.5*sin(r2*50.+t*(1.2+r*2.)+dot(o,vec2(23.,31.))*(.5+r)),4.);
+ tw=pow(.5+.5*sin(r2*50.+t*(.35+r*.55)+dot(o,vec2(7.,9.))*(.5+r)),2.5);
  return step(1.-amt,r)*(1.-smoothstep(.2,.55,length(k)*(.85+r2*.5)));}
 void main(){
  vec3 base=texture2D(tex,v).rgb;float e=1./600.;
  vec2 gr=vec2(lum(v+vec2(e*2.,0))-lum(v-vec2(e*2.,0)),lum(v+vec2(0,e*2.))-lum(v-vec2(0,e*2.)));
  /* one gust: a single veil that fills the upwind side, with a soft front at the pointer */
  vec2 side=vec2(-wd.y,wd.x);
- vec2 q=vec2(dot(v-o,wd),dot(v-o,side));
+ vec2 swell=vec2(noise(v*2.6+t*.07),noise(v*2.6+9.-t*.06))-.5;
+ vec2 q=vec2(dot(v-o,wd),dot(v-o,side))+swell*.22;
  float soft=noise(q*vec2(1.6,3.5));
- float along=dot(v-m,wd)+(soft-.5)*.22;
- float veil=(1.-smoothstep(-.12,.34,along))*(.55+.45*exp(min(along,0.)*1.6));
+ float along=dot(v-m,wd)+(soft-.5)*.22+swell.x*.18;
+ float veil=(1.-smoothstep(-.22,.50,along))*(.55+.45*exp(min(along,0.)*1.6));
  veil*=.82+.36*noise(q*vec2(2.5,7.));
  float flow=clamp(veil*(.78+.3*g),0.,1.);
  vec3 n=normalize(vec3(-gr*7.,1.));
@@ -102,8 +103,8 @@ void main(){
  vec3 c=base*(1.+relief*.55);
  c+=(1.-c)*(base*.8+.05)*flow*.24;
  float ridge=smoothstep(.008,.07,length(gr));
- float stretch=1.+g*1.3;
- vec2 jit=vec2(noise(q*40.),noise(q*40.+5.))*5.;
+ float stretch=1.+g*.4;
+ vec2 jit=vec2(noise(q*40.),noise(q*40.+5.))*5.+swell*R*.035;
  float t1,t2;
  float dust=flakes(((v-o)*R+jit)/2.4,.05+.46*flow*flow+.08*ridge,0.,stretch,t1);
  float spark=flakes(((v-o*1.35)*R+jit)/4.8,.008+.11*flow,33.,stretch,t2);
@@ -111,7 +112,7 @@ void main(){
  vec3 deep=mix(vec3(.74,.56,.24),vec3(.66,.44,.12),light),pale=mix(vec3(1.,.93,.66),vec3(1.,.83,.40),light);
  c=mix(c,mix(deep,pale,t1),dust*clamp(.10+flow*(.35+t1*.8),0.,.9));
  c=mix(c,mix(deep,pale,.4+t2*.6),spark*clamp(.2+flow*.5+t2*.6,0.,1.));
- c+=pale*spark*t2*t2*flow*.25;
+ c+=pale*spark*t2*t2*flow*.14;
  gl_FragColor=vec4(mix(base,clamp(c,0.,1.),a),1.);}`;
 const test=new URLSearchParams(location.search);
 document.querySelectorAll('.work').forEach((w,i)=>{
@@ -128,12 +129,12 @@ document.querySelectorAll('.work').forEach((w,i)=>{
  let on=false, a=0, x=.5, y=.3, tx=.5, ty=.3, raf=0, ready=false;
  const draw=ms=>{gl.uniform2f(um,x,y);gl.uniform1f(ua,a);gl.uniform2f(ud,wx,wy);gl.uniform2f(uo,ox,oy);gl.uniform1f(ug,still?0:g);gl.uniform1f(uR,cv.width);gl.uniform1f(ut,still?0:ms/1000);gl.drawArrays(gl.TRIANGLES,0,3);};
  const tick=ms=>{
-  a+=((on?1:0)-a)*.09; x+=(tx-x)*.09; y+=(ty-y)*.09;
+  a+=((on?1:0)-a)*.035; x+=(tx-x)*.028; y+=(ty-y)*.028;
   const dt=Math.min(.05,last?(ms-last)/1000:.016); last=ms;
-  wx+=(dx-wx)*.08; wy+=(dy-wy)*.08; const len=Math.hypot(wx,wy)||1; wx/=len; wy/=len;
-  g+=(push-g)*.08; push*=.94;
-  if(!still){const sp=.035+g*.75; ox+=wx*sp*dt; oy+=wy*sp*dt;}
-  link.style.transform=on&&!still?`perspective(700px) rotateX(${(.5-y)*9}deg) rotateY(${(x-.5)*9}deg)`:'';
+  wx+=(dx-wx)*.025; wy+=(dy-wy)*.025; const len=Math.hypot(wx,wy)||1; wx/=len; wy/=len;
+  g+=(push-g)*.025; push*=.97;
+  if(!still){const sp=.012+g*.11; ox+=wx*sp*dt; oy+=wy*sp*dt;}
+  link.style.transform=on&&!still?`perspective(700px) rotateX(${(.5-y)*3}deg) rotateY(${(x-.5)*3}deg)`:'';
   if(!on&&a<.005){a=0;draw(ms);raf=0;last=0;return;}
   draw(ms); raf=requestAnimationFrame(tick);};
  const set=v=>{on=v;w.classList.toggle('lit',v);if(ready&&!raf)raf=requestAnimationFrame(tick);};
@@ -141,13 +142,13 @@ document.querySelectorAll('.work').forEach((w,i)=>{
  /* the wind starts from the side the mouse comes in, then follows its movement */
  w.addEventListener('pointerenter',e=>{const[px,py]=at(e);let cx=.5-px,cy=.5-py;
   if(Math.abs(cx)>Math.abs(cy)){dx=Math.sign(cx);dy=0;}else{dx=0;dy=Math.sign(cy)||1;}
-  wx=dx;wy=dy;x=tx=Math.min(1,Math.max(0,px));y=ty=Math.min(1,Math.max(0,py));push=.6;set(true);});
+  wx=dx;wy=dy;x=tx=Math.min(1,Math.max(0,px));y=ty=Math.min(1,Math.max(0,py));push=.35;set(true);});
  w.addEventListener('pointerleave',()=>set(false));
  w.addEventListener('pointercancel',()=>set(false));
  w.addEventListener('focusin',()=>set(true));
  w.addEventListener('focusout',()=>set(false));
  link.addEventListener('pointermove',e=>{const[px,py]=at(e),mx=px-tx,my=py-ty,d=Math.hypot(mx,my);
-  if(d>.004){const k=Math.min(1,d*8);dx+=(mx/d-dx)*k;dy+=(my/d-dy)*k;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;push=Math.min(1,push+d*4);}
+  if(d>.004){const k=Math.min(1,d*8);dx+=(mx/d-dx)*k;dy+=(my/d-dy)*k;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;push=Math.min(.7,push+d*1.5);}
   tx=px;ty=py;});
  const im=new Image();
  im.onload=()=>{
